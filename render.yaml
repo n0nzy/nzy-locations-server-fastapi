@@ -1,0 +1,24 @@
+databases:
+  - name: nzy-locations-db
+    databaseName: nzy_locations
+    user: nzy_user
+    plan: free # Free tier: 1 GB storage, expires after 90 days
+    postgresMajorVersion: '17' # Default: most recent supported version
+    ipAllowList: [] # Allow only internal connections
+
+services:
+  - type: web
+    name: nzy-locations-api
+    runtime: python
+    repo: https://github.com/n0nzy/nzy-locations-server-fastapi.git
+    region: virginia
+    plan: free # Free tier: 512 MB RAM, spins down after 15 min inactivity
+    buildCommand: "pip install uv && uv sync"
+    startCommand: "uv run uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.6
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nzy-locations-db
+          property: connectionString

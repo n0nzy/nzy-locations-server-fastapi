@@ -1,0 +1,34 @@
+# FastAPI Backend Dependencies for NzyVisitedPlaces
+#
+# Install all dependencies with:
+# pip install -r requirements.txt
+#
+# Or for development with auto-reload:
+# pip install -r requirements.txt
+
+# FastAPI - Modern web framework for building APIs
+fastapi==0.104.1
+
+# Uvicorn - ASGI server for running FastAPI
+uvicorn[standard]==0.24.0
+
+# Pydantic - Data validation using Python type hints
+pydantic>=2.9.0
+
+# Python-multipart - For parsing form data (if needed)
+python-multipart==0.0.6
+
+# Database drivers for PostgreSQL
+# For PostgreSQL:
+psycopg2-binary==2.9.11
+sqlalchemy==2.0.44
+
+# For MongoDB:
+# pymongo==4.6.0
+# motor==3.3.2
+
+# Optional: Additional useful packages
+python-dotenv==1.0.0  # For loading environment variables from .env file (local development)
+# python-jose[cryptography]==3.3.0  # For JWT authentication
+# passlib[bcrypt]==1.7.4  # For password hashing
+

@@ -1,0 +1,14 @@
+[project]
+name = "nzy-locations-visited-server"
+version = "1.0.0"
+description = "FastAPI backend server for NzyVisitedPlaces Android app - Receives and stores location data with PostgreSQL database support"
+requires-python = ">=3.13.6"
+
+dependencies = [
+    "fastapi==0.104.1",
+    "uvicorn[standard]==0.24.0",
+    "pydantic>=2.9.0",
+    "python-multipart==0.0.6",
+    "psycopg2-binary==2.9.11",
+    "sqlalchemy==2.0.44",
+]
